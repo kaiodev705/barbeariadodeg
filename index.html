@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salão do Degra — Barbearia Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#C9A84C;--gold-light:#E8C56A;--dark:#0A0A0A;--dark2:#111111;--dark3:#1A1A1A;--dark4:#242424;--gray:#888;--gray2:#555;--white:#F5F5F0;--red:#C0392B}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--dark2)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,10,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,0.2);padding:0 5%}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;height:70px}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--gold);letter-spacing:2px;text-decoration:none;display:flex;align-items:center;gap:0.8rem}
+.nav-logo img{height:40px;width:auto}
+.nav-logo span{color:var(--white)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-admin-btn{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:.5rem 1.2rem;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;font-family:'Barlow',sans-serif;font-weight:600}
+.nav-admin-btn:hover{background:var(--gold);color:var(--dark)}
+.nav-agendar-btn{background:var(--gold);border:1px solid var(--gold);color:var(--dark);padding:.5rem 1.2rem;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;font-family:'Barlow',sans-serif;font-weight:700}
+.nav-agendar-btn:hover{background:var(--gold-light)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:5px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--gold);transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(10,10,10,0.98);backdrop-filter:blur(20px);padding:2rem;z-index:999;flex-direction:column;gap:1.5rem;border-bottom:1px solid rgba(201,168,76,0.2)}
+.mobile-menu a{color:var(--white);text-decoration:none;font-size:1.1rem;letter-spacing:1px;text-transform:uppercase}
+.mobile-menu.open{display:flex}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:70px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%, rgba(201,168,76,0.08) 0%, transparent 60%),radial-gradient(ellipse 40% 40% at 80% 20%, rgba(201,168,76,0.05) 0%, transparent 50%),linear-gradient(180deg, #0A0A0A 0%, #0f0f0f 100%)}
+.hero-content{text-align:center;z-index:1;padding:0 5%;max-width:900px}
+.hero-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:.7rem;letter-spacing:4px;text-transform:uppercase;padding:.5rem 1.5rem;margin-bottom:2rem;animation:fadeDown .8s ease}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,10vw,8rem);font-weight:900;line-height:.9;margin-bottom:1.5rem;animation:fadeUp 1s ease .2s both}
+.hero-title em{display:block;color:var(--gold);font-style:normal}
+.hero-sub{font-size:1.1rem;color:var(--gray);letter-spacing:2px;text-transform:uppercase;font-weight:300;margin-bottom:3rem;animation:fadeUp 1s ease .4s both}
+.hero-btns{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 1s ease .6s both}
+.btn-primary{background:var(--gold);color:var(--dark);padding:1rem 2.5rem;font-size:.85rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;cursor:pointer;border:none;font-family:'Barlow',sans-serif;transition:all .3s}
+.btn-primary:hover{background:var(--gold-light)}
+.btn-secondary{background:transparent;color:var(--white);padding:1rem 2.5rem;font-size:.85rem;letter-spacing:3px;text-transform:uppercase;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,0.3);font-family:'Barlow',sans-serif}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{display:flex;gap:4rem;justify-content:center;margin-top:4rem;animation:fadeUp 1s ease .8s both;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--gold)}
+.hero-stat-label{font-size:.7rem;letter-spacing:2px;color:var(--gray);margin-top:.3rem}
+section{padding:7rem 5%}
+.section-label{font-size:.7rem;letter-spacing:5px;color:var(--gold);margin-bottom:1rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;line-height:1.1;margin-bottom:1.5rem}
+.section-divider{width:60px;height:2px;background:var(--gold);margin-bottom:3rem}
+#sobre{background:var(--dark2)}
+.sobre-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:center;max-width:1200px;margin:0 auto}
+.sobre-image-wrap{position:relative}
+.sobre-image-bg{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg, var(--dark3) 0%, var(--dark4) 100%);border:1px solid rgba(201,168,76,0.2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sobre-image-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.sobre-text p{color:rgba(245,245,240,0.7);line-height:1.9;margin-bottom:1.5rem}
+.sobre-quote{border-left:2px solid var(--gold);padding-left:1.5rem;margin:2rem 0;font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);font-style:italic}
+.sobre-badge{display:inline-flex;align-items:center;gap:.8rem;background:var(--dark3);border:1px solid rgba(201,168,76,0.2);padding:1rem 1.5rem;margin-top:1rem}
+#servicos{background:var(--dark)}
+.servicos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto}
+.servico-card{background:var(--dark2);border:1px solid rgba(255,255,255,0.06);padding:2rem;transition:all .4s}
+.servico-card:hover{border-color:rgba(201,168,76,0.3);transform:translateY(-4px)}
+.servico-icon{font-size:2.5rem;margin-bottom:1.5rem;display:block}
+.servico-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+.servico-time{font-size:.75rem;letter-spacing:2px;color:var(--gray);margin-bottom:1.5rem}
+.servico-price{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);font-weight:700}
+.servico-price span{font-size:.9rem;color:var(--gray)}
+.servico-badge{position:absolute;top:1rem;right:1rem;background:var(--gold);color:var(--dark);font-size:.65rem;letter-spacing:1px;padding:.3rem .7rem;font-weight:700}
+#agendamento{background:var(--dark3)}
+.agendamento-inner{max-width:900px;margin:0 auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.form-group{display:flex;flex-direction:column;gap:.5rem}
+.form-group.full{grid-column:1/-1}
+.form-label{font-size:.7rem;letter-spacing:2px;color:var(--gray)}
+.form-input,.form-select{background:var(--dark2);border:1px solid rgba(255,255,255,0.1);color:var(--white);padding:1rem 1.2rem;font-size:.95rem;font-family:'Barlow',sans-serif;outline:none}
+.form-input:focus,.form-select:focus{border-color:var(--gold)}
+.form-submit{background:var(--gold);color:var(--dark);padding:1.2rem;font-size:.85rem;letter-spacing:3px;font-weight:700;cursor:pointer;border:none;width:100%;margin-top:1rem}
+.form-submit:hover{background:var(--gold-light)}
+.success-msg{display:none;text-align:center;padding:3rem;background:rgba(201,168,76,.08);border:1px solid var(--gold)}
+.success-msg h3{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);margin-bottom:1rem}
+#planos{background:var(--dark)}
+.planos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1100px;margin:0 auto}
+.plano-card{background:var(--dark2);border:1px solid rgba(255,255,255,0.08);padding:3rem 2rem;text-align:center;position:relative;transition:all .4s}
+.plano-card.featured{border-color:var(--gold);background:linear-gradient(135deg, var(--dark2) 0%, rgba(201,168,76,0.05) 100%)}
+.plano-card.featured::before{content:'MAIS POPULAR';position:absolute;top:1.5rem;right:-2rem;background:var(--gold);color:var(--dark);font-size:.6rem;letter-spacing:2px;padding:.4rem 3rem;transform:rotate(35deg);font-weight:700}
+.plano-card:hover{transform:translateY(-8px)}
+.plano-tier{font-size:.7rem;letter-spacing:4px;color:var(--gold);margin-bottom:1rem}
+.plano-name{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:1.5rem}
+.plano-price{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:var(--gold);line-height:1}
+.plano-price span{font-size:1rem;color:var(--gray);display:block;margin-top:.3rem}
+.plano-divider{width:40px;height:1px;background:var(--gray2);margin:2rem auto}
+.plano-features{list-style:none;text-align:left;margin-bottom:2rem}
+.plano-features li{padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:.9rem;color:rgba(245,245,240,0.7);display:flex;align-items:center;gap:.8rem}
+.plano-features li::before{content:'✓';color:var(--gold);font-weight:700}
+.plano-btn{width:100%;padding:1rem;font-size:.8rem;letter-spacing:3px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;transition:all .3s}
+.plano-btn-outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.plano-btn-outline:hover{background:var(--gold);color:var(--dark)}
+.plano-btn-filled{background:var(--gold);border:1px solid var(--gold);color:var(--dark)}
+.plano-btn-filled:hover{background:var(--gold-light)}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:2000;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--dark2);border:1px solid rgba(201,168,76,0.3);padding:3rem;max-width:500px;width:100%;position:relative;animation:scaleIn .3s ease}
+.modal-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:var(--gray);font-size:1.5rem;cursor:pointer}
+.modal-close:hover{color:var(--gold)}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:.5rem}
+.modal-plan-name{color:var(--gold);font-size:.8rem;letter-spacing:3px;margin-bottom:2rem}
+.payment-method-tabs{display:flex;gap:1rem;margin-bottom:.5rem}
+.payment-tab{flex:1;padding:.8rem;font-size:.8rem;letter-spacing:1px;cursor:pointer;border:1px solid rgba(255,255,255,0.1);background:transparent;color:var(--gray);font-weight:600}
+.payment-tab.active{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.pix-area{display:none;text-align:center;padding:2rem;background:var(--dark3);border:1px solid rgba(201,168,76,0.2)}
+.pix-area.show{display:block}
+.card-fields{display:none;flex-direction:column;gap:1rem}
+.payment-submit{background:var(--gold);color:var(--dark);padding:1.2rem;font-size:.85rem;letter-spacing:3px;font-weight:700;cursor:pointer;border:none;width:100%;margin-top:1rem}
+.success-payment{display:none;text-align:center;padding:2rem 0}
+.success-payment.show{display:block}
+.senha-box{background:var(--dark3);border:2px solid var(--gold);padding:2rem;margin:1.5rem 0;text-align:center}
+.senha-label{font-size:.7rem;letter-spacing:3px;color:var(--gray);margin-bottom:.5rem}
+.senha-value{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--gold);letter-spacing:8px}
+.admin-login-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:3000;align-items:center;justify-content:center}
+.admin-login-modal.open{display:flex}
+.admin-login-box{background:var(--dark2);border:1px solid rgba(201,168,76,0.3);padding:3rem;max-width:420px;width:90%;text-align:center}
+.admin-login-input{width:100%;background:var(--dark3);border:1px solid rgba(255,255,255,0.1);color:var(--white);padding:1rem;font-size:1rem;text-align:center;letter-spacing:3px;margin-bottom:1rem}
+.admin-login-btn{width:100%;background:var(--gold);color:var(--dark);padding:1rem;font-size:.85rem;letter-spacing:3px;font-weight:700;cursor:pointer;border:none}
+.admin-error{color:var(--red);font-size:.85rem;margin-top:.8rem;display:none}
+#painel-admin{display:none;position:fixed;inset:0;background:var(--dark);z-index:4000;overflow-y:auto}
+.admin-nav{background:var(--dark2);border-bottom:1px solid rgba(201,168,76,0.2);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+.admin-nav h1{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold)}
+.admin-logout{background:transparent;border:1px solid rgba(255,255,255,0.2);color:var(--gray);padding:.5rem 1.2rem;font-size:.75rem;letter-spacing:2px;cursor:pointer}
+.admin-content{padding:2rem}
+.admin-tabs{display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
+.admin-tab{background:var(--dark2);border:1px solid rgba(255,255,255,0.08);color:var(--gray);padding:.7rem 1.5rem;font-size:.8rem;letter-spacing:2px;cursor:pointer;font-weight:600}
+.admin-tab.active{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.admin-panel{display:none}
+.admin-panel.active{display:block}
+.dashboard-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:2rem}
+.dash-card{background:var(--dark2);border:1px solid rgba(201,168,76,0.15);padding:2rem;text-align:center}
+.dash-card-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--gold)}
+.dash-card-label{font-size:.7rem;letter-spacing:2px;color:var(--gray);margin-top:.5rem}
+.admin-table-wrap{background:var(--dark2);border:1px solid rgba(255,255,255,0.06);overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{background:var(--dark3);color:var(--gold);font-size:.7rem;letter-spacing:2px;padding:1rem 1.2rem;text-align:left}
+.admin-table td{padding:.9rem 1.2rem;border-bottom:1px solid rgba(255,255,255,0.04);font-size:.9rem}
+.admin-empty{text-align:center;padding:3rem;color:var(--gray);font-style:italic}
+footer{background:var(--dark2);border-top:1px solid rgba(201,168,76,0.15);padding:4rem 5% 2rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:4rem;max-width:1200px;margin:0 auto 3rem}
+.footer-brand p{color:rgba(245,245,240,0.5);font-size:.9rem;line-height:1.8;margin-top:1rem}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold);display:flex;align-items:center;gap:0.5rem}
+.footer-logo span{color:var(--white)}
+.footer-logo img{height:45px;width:auto}
+.footer-section h4{font-size:.7rem;letter-spacing:3px;color:var(--gold);margin-bottom:1.5rem}
+.footer-section p,.footer-section a{color:rgba(245,245,240,0.5);font-size:.9rem;line-height:2;display:block;text-decoration:none}
+.footer-section a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.05);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;flex-wrap:wrap;gap:1rem}
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:1500;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.4);animation:waPulse 2s infinite}
+.wa-float svg{width:30px;height:30px;fill:white}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4)}50%{box-shadow:0 4px 40px rgba(37,211,102,0.7),0 0 0 10px rgba(37,211,102,0.1)}}
+@media(max-width:900px){
+  .sobre-inner{grid-template-columns:1fr}
+  .sobre-image-wrap{display:none}
+  .planos-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:1}
+  section{padding:5rem 5%}
+}
+</style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="#" class="nav-logo"><img src="logo.jpeg" alt="Logo barbearia">SALÃO <span>DO</span> DEGRA</a><ul class="nav-links"><li><a href="#sobre">História</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#agendamento">Agendar</a></li><li><a href="#planos">Planos</a></li></ul><div style="display:flex;gap:.8rem;align-items:center"><button class="nav-admin-btn" onclick="openAdminLogin()">Admin</button><button class="nav-agendar-btn" onclick="document.getElementById('agendamento').scrollIntoView({behavior:'smooth'})">Agendar</button><button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button></div></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="#sobre" onclick="toggleMenu()">Nossa História</a><a href="#servicos" onclick="toggleMenu()">Serviços</a><a href="#agendamento" onclick="toggleMenu()">Agendamento</a><a href="#planos" onclick="toggleMenu()">Planos</a><button class="nav-admin-btn" onclick="toggleMenu();openAdminLogin()">Admin</button></div>
+<section class="hero" id="home"><div class="hero-bg"></div><div class="hero-content"><div class="hero-badge">✦ Desde 2010 — Cortês, PE</div><h1 class="hero-title">SALÃO<em>DO DEGRA</em></h1><p class="hero-sub">Estilo. Precisão. Confiança.</p><div class="hero-btns"><button class="btn-primary" onclick="document.getElementById('agendamento').scrollIntoView({behavior:'smooth'})">Agendar Agora</button><button class="btn-secondary" onclick="document.getElementById('servicos').scrollIntoView({behavior:'smooth'})">Ver Serviços</button></div><div class="hero-stats"><div class="hero-stat"><div class="hero-stat-num">80+</div><div class="hero-stat-label">Clientes Fiéis</div></div><div class="hero-stat"><div class="hero-stat-num">14</div><div class="hero-stat-label">Anos de Experiência</div></div><div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Satisfação</div></div></div></div><div class="hero-scroll"><p>Scroll</p><span></span></div></section>
+<section id="sobre"><div class="sobre-inner"><div class="sobre-image-wrap reveal"><div class="sobre-image-bg"><img src="barbeiro.jpeg" alt="Barbeiro"></div><div class="sobre-frame"></div><div class="sobre-tag">Desde 2010</div></div><div class="sobre-text reveal"><p class="section-label">Nossa História</p><h2 class="section-title">De um sonho humilde à barbearia do centro</h2><div class="section-divider"></div><p>Me chamo Claudemir. Tudo começou no ano de 2010, quando eu tinha apenas 16 anos. Eu era um muleque humilde que gostava de juntar os amigos na resenha. Naquela época, cada um cortava o cabelo do outro e lançávamos o famoso "nevou", mesmo sem ser profissional, apenas por diversão.</p><p>Foi aí que comecei a pegar gosto pela profissão. Decidi me dedicar e fiz vários cursos para aprender cada vez mais. Comecei cortando cabelo em casa, atendendo amigos e conhecidos, sempre buscando melhorar e oferecer um serviço de qualidade.</p><div class="sobre-quote">"Com muito esforço, consegui alugar um pequeno ponto na minha comunidade."</div><p>Com dedicação e trabalho duro, consegui abrir minha barbearia no centro da cidade. Hoje tenho um público grande e fiel, atendendo mais de 80 clientes, sempre com o compromisso de oferecer um atendimento de qualidade, estilo e confiança.</p><div class="sobre-badge"><div class="sobre-badge-icon">🏆</div><div class="sobre-badge-text"><p>Reconhecimento</p><p>Barbearia Premium da Região</p></div></div></div></div></section>
+<section id="servicos"><div style="max-width:1200px;margin:0 auto"><div class="reveal"><p class="section-label">O que oferecemos</p><h2 class="section-title">Nossos Serviços</h2><div class="section-divider"></div></div><div class="servicos-grid"><div class="servico-card"><span class="servico-icon">✂</span><div class="servico-name">Corte Degradê</div><div class="servico-time">45 min</div><div class="servico-price">R$ 25<span>/serviço</span></div><div class="servico-badge">Popular</div></div><div class="servico-card"><span class="servico-icon">🪒</span><div class="servico-name">Barba</div><div class="servico-time">30 min</div><div class="servico-price">R$ 15<span>/serviço</span></div></div><div class="servico-card"><span class="servico-icon">✦</span><div class="servico-name">Sobrancelha</div><div class="servico-time">15 min</div><div class="servico-price">R$ 10<span>/serviço</span></div></div><div class="servico-card"><span class="servico-icon">◌</span><div class="servico-name">Bigode</div><div class="servico-time">15 min</div><div class="servico-price">R$ 5<span>/serviço</span></div></div><div class="servico-card"><span class="servico-icon">🎨</span><div class="servico-name">Pigmentação</div><div class="servico-time">30 min</div><div class="servico-price">R$ 10<span>/serviço</span></div></div><div class="servico-card"><span class="servico-icon">⬡</span><div class="servico-name">Platinado</div><div class="servico-time">120 min</div><div class="servico-price">R$ 120<span>/serviço</span></div><div class="servico-badge">Premium</div></div><div class="servico-card"><span class="servico-icon">✧</span><div class="servico-name">Luzes</div><div class="servico-time">90 min</div><div class="servico-price">R$ 80<span>/serviço</span></div></div><div class="servico-card"><span class="servico-icon">✂🪒</span><div class="servico-name">Combo Degradê + Barba</div><div class="servico-time">70 min</div><div class="servico-price">R$ 35<span>/serviço</span></div><div class="servico-badge">Combo</div></div></div><p style="text-align:center;color:var(--gray);margin-top:2rem;font-size:.85rem">* Valores sujeitos a alteração. Consulte disponibilidade pelo WhatsApp.</p></div></section>
+<section id="agendamento"><div class="agendamento-inner"><div class="reveal" style="text-align:center;margin-bottom:3rem"><p class="section-label">Reserve seu horário</p><h2 class="section-title">Faça seu Agendamento</h2><div class="section-divider" style="margin:0 auto 1rem"></div><p style="color:var(--gray)">Preencha o formulário e confirmaremos pelo WhatsApp</p></div><div id="agendamentoForm" class="reveal"><div class="form-grid"><div class="form-group"><label class="form-label">Seu Nome</label><input type="text" class="form-input" id="ag-nome" placeholder="Como você se chama?"></div><div class="form-group"><label class="form-label">WhatsApp / Telefone</label><input type="tel" class="form-input" id="ag-tel" placeholder="(81) 9 9999-9999"></div><div class="form-group"><label class="form-label">Serviço</label><select class="form-select" id="ag-servico"><option value="">Selecione o serviço</option><option>Corte Degradê — R$ 25</option><option>Barba — R$ 15</option><option>Sobrancelha — R$ 10</option><option>Bigode — R$ 5</option><option>Pigmentação — R$ 10</option><option>Platinado — R$ 120</option><option>Luzes — R$ 80</option><option>Combo Degradê + Barba — R$ 35</option></select></div><div class="form-group"><label class="form-label">Data</label><input type="date" class="form-input" id="ag-data"></div><div class="form-group full"><label class="form-label">Horário de Preferência</label><select class="form-select" id="ag-horario"><option value="">Escolha um horário</option><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option></select></div></div><button class="form-submit" onclick="enviarAgendamento()">✂ Confirmar Agendamento</button></div><div class="success-msg" id="agSuccessMsg"><div style="font-size:3rem;margin-bottom:1rem">✅</div><h3>Agendamento Confirmado!</h3><p style="margin-bottom:1rem">Recebemos sua solicitação. Entraremos em contato pelo WhatsApp para confirmar.</p><a href="https://wa.me/558199540634" target="_blank" style="display:inline-block;margin-top:1rem;background:var(--gold);color:var(--dark);padding:.8rem 2rem;text-decoration:none;font-size:.8rem;letter-spacing:2px;font-weight:700">Falar pelo WhatsApp</a></div></div></section>
+<section id="planos"><div class="reveal" style="text-align:center;margin-bottom:4rem"><p class="section-label">Mensalidades Exclusivas</p><h2 class="section-title">Planos de Assinatura</h2><div class="section-divider" style="margin:0 auto 1rem"></div><p style="color:var(--gray)">Economize e garanta prioridade no atendimento</p></div><div class="planos-grid"><div class="plano-card reveal"><div class="plano-tier">Plano</div><div class="plano-name">BASIC</div><div class="plano-price">R$ 49,90<span>por mês</span></div><div class="plano-divider"></div><ul class="plano-features"><li>2 cortes por mês</li><li>1 sobrancelha grátis</li><li>Atendimento prioritário</li></ul><button class="plano-btn plano-btn-outline" onclick="openPayment('BASIC',49.9)">Assinar Plano</button></div><div class="plano-card featured reveal"><div class="plano-tier">Plano</div><div class="plano-name">PREMIUM</div><div class="plano-price">R$ 79,90<span>por mês</span></div><div class="plano-divider"></div><ul class="plano-features"><li>4 cortes por mês</li><li>1 sobrancelha grátis</li><li>Prioridade no agendamento</li><li>Atendimento VIP</li></ul><button class="plano-btn plano-btn-filled" onclick="openPayment('PREMIUM',79.9)">Assinar Plano</button></div><div class="plano-card reveal"><div class="plano-tier">Plano</div><div class="plano-name">BLACK</div><div class="plano-price">R$ 110<span>por mês</span></div><div class="plano-divider"></div><ul class="plano-features"><li>Cortes ilimitados</li><li>Barba incluída</li><li>Prioridade máxima</li><li>Todos os benefícios</li></ul><button class="plano-btn plano-btn-outline" onclick="openPayment('BLACK',110)">Assinar Plano</button></div></div></section>
+<footer><div class="footer-grid"><div class="footer-brand"><div class="footer-logo"><img src="logo.jpeg" alt="Logo barbearia">SALÃO <span>DO</span> DEGRA</div><p>Barbearia premium em Cortês — PE. Estilo, precisão e confiança desde 2010.</p><a href="https://wa.me/558199540634" target="_blank" style="display:inline-flex;align-items:center;gap:.7rem;background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.3);color:#25D366;padding:.7rem 1.2rem;text-decoration:none;font-size:.8rem;margin-top:1.5rem">💬 Fale pelo WhatsApp</a></div><div class="footer-section"><h4>Endereço</h4><p>Rua 06 de Junho, Nº 61A</p><p>Cortês — PE</p><p>CEP: 55525-000</p><p style="margin-top:.5rem">📞 (81) 9 9954-0634</p></div><div class="footer-section"><h4>Desenvolvedor</h4><p>Kaio Vinícius Dev</p><p style="font-size:.8rem;color:rgba(245,245,240,0.4)">Especialista em sistemas modernos e profissionais</p><a href="https://wa.me/5581994898144" target="_blank" style="display:inline-flex;align-items:center;gap:.7rem;background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.3);color:#25D366;padding:.7rem 1.2rem;text-decoration:none;font-size:.8rem;margin-top:1rem">💬 WhatsApp do Dev</a></div></div><div class="footer-bottom"><p>© 2026 SALÃO DO DEGRA — Todos os direitos reservados</p><p>Desenvolvido por <strong style="color:var(--gold)">Kaio Vinícius Dev</strong></p></div></footer>
+<a href="https://wa.me/558199540634" target="_blank" class="wa-float"><div class="wa-float-tooltip">Fale conosco agora!</div><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<div class="modal-overlay" id="paymentModal"><div class="modal-box"><button class="modal-close" onclick="closePayment()">✕</button><p class="modal-plan-name" id="modalPlanName">PLANO</p><h2 class="modal-title">Finalizar Assinatura</h2><div id="paymentFormArea"><div class="form-group" style="margin-bottom:1rem"><label class="form-label">Seu Nome</label><input type="text" class="form-input" id="pay-nome" placeholder="Nome completo"></div><div class="form-group" style="margin-bottom:1.5rem"><label class="form-label">WhatsApp / Telefone</label><input type="tel" class="form-input" id="pay-tel" placeholder="(81) 9 9999-9999"></div><div class="payment-method-tabs"><button class="payment-tab active" onclick="setPaymentMethod('pix',this)">PIX</button><button class="payment-tab" onclick="setPaymentMethod('card',this)">Cartão</button></div><div class="pix-area show" id="pixArea"><div class="pix-qr">📱</div><p style="font-size:.8rem;color:var(--gray);letter-spacing:1px">Clique no botão para gerar pagamento</p><button class="payment-submit" style="margin-top:1rem" onclick="gerarPagamentoMercadoPago()">Gerar Pagamento PIX</button></div><div class="card-fields" id="cardFields"><div class="form-group"><label class="form-label">Número do Cartão</label><input type="text" class="form-input" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCard(this)"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem"><div class="form-group"><label class="form-label">Validade</label><input type="text" class="form-input" placeholder="MM/AA" maxlength="5"></div><div class="form-group"><label class="form-label">CVV</label><input type="text" class="form-input" placeholder="123" maxlength="3"></div></div><button class="payment-submit" style="margin-top:1rem" onclick="gerarPagamentoMercadoPago()">Pagar com Cartão</button></div><p style="text-align:center;font-size:.75rem;color:var(--gray);margin-top:.8rem">🔒 Pagamento seguro via Mercado Pago</p></div><div class="success-payment" id="successPayment"><div style="font-size:3rem;margin-bottom:1rem">🎉</div><h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);margin-bottom:.5rem">ASSINATURA CONFIRMADA!</h3><p style="color:var(--gray);font-size:.9rem">Bem-vindo ao plano <strong id="confirmedPlan" style="color:var(--white)"></strong>!</p><div class="senha-box"><div class="senha-label">Sua Senha do Plano</div><div class="senha-value" id="senhaGerada">—</div></div><div class="senha-warning">⚠️ <strong>Guarde essa senha!</strong><br>Você precisará dela ao comparecer para o corte.</div></div></div></div>
+<div class="admin-login-modal" id="adminLoginModal"><div class="admin-login-box"><h2>Área Admin</h2><p>Digite a senha de administrador</p><input type="password" class="admin-login-input" id="adminPassInput" placeholder="••••••••••••" onkeydown="if(event.key==='Enter')checkAdminPass()"><button class="admin-login-btn" onclick="checkAdminPass()">Acessar Painel</button><div class="admin-error" id="adminError">❌ Senha incorreta. Tente novamente.</div><button class="admin-close-btn" onclick="closeAdminLogin()">Cancelar</button></div></div>
+<div id="painel-admin"><div class="admin-nav"><h1>✂ Painel Admin — Salão do Degra</h1><button class="admin-logout" onclick="logoutAdmin()">Sair</button></div><div class="admin-content"><div class="admin-tabs"><button class="admin-tab active" onclick="showAdminTab('dashboard',this)">Dashboard</button><button class="admin-tab" onclick="showAdminTab('agendamentos',this)">Agendamentos</button><button class="admin-tab" onclick="showAdminTab('assinaturas',this)">Assinaturas</button></div><div class="admin-panel active" id="tab-dashboard"><div class="dashboard-cards"><div class="dash-card"><div class="dash-card-num" id="dc-agend">0</div><div class="dash-card-label">Total Agendamentos</div></div><div class="dash-card"><div class="dash-card-num" id="dc-assin">0</div><div class="dash-card-label">Total Assinaturas</div></div><div class="dash-card"><div class="dash-card-num" id="dc-fat">R$ 0</div><div class="dash-card-label">Faturamento Estimado</div></div><div class="dash-card"><div class="dash-card-num" id="dc-clientes">0</div><div class="dash-card-label">Clientes Únicos</div></div></div></div><div class="admin-panel" id="tab-agendamentos"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem"><h3 class="admin-section-title" style="margin:0">Agendamentos</h3><button class="admin-refresh" onclick="loadAdminData()">↻ Atualizar</button></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>Nome</th><th>Telefone</th><th>Serviço</th><th>Data</th><th>Horário</th></tr></thead><tbody id="tbAgendamentos"><tr><td colspan="6" class="admin-empty">Nenhum agendamento encontrado</td></tr></tbody></table></div></div><div class="admin-panel" id="tab-assinaturas"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem"><h3 class="admin-section-title" style="margin:0">Assinaturas</h3><button class="admin-refresh" onclick="loadAdminData()">↻ Atualizar</button></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>Nome</th><th>Telefone</th><th>Plano</th><th>Senha</th><th>Status</th><th>Data</th></tr></thead><tbody id="tbAssinaturas"><tr><td colspan="7" class="admin-empty">Nenhuma assinatura encontrada</td></tr></tbody></table></div></div></div></div>
+<script>
+// API base (ajuste se necessário)
+const API_BASE = '';
+let adminToken = localStorage.getItem('adminToken') || null;
+let currentPlan = '', currentPrice = 0;
+
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+// Reveal animation
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// Agendamento via API
+async function enviarAgendamento() {
+  const nome = document.getElementById('ag-nome').value.trim();
+  const tel = document.getElementById('ag-tel').value.trim();
+  const servico = document.getElementById('ag-servico').value;
+  const data = document.getElementById('ag-data').value;
+  const horario = document.getElementById('ag-horario').value;
+  if (!nome || !tel || !servico || !data || !horario) { alert('Preencha todos os campos'); return; }
+  const res = await fetch(API_BASE + '/api/agendamentos', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ nome, telefone: tel, servico, data, horario, criado: new Date().toLocaleString() })
+  });
+  if (res.ok) {
+    document.getElementById('agendamentoForm').style.display = 'none';
+    document.getElementById('agSuccessMsg').style.display = 'block';
+  } else {
+    alert('Erro ao agendar');
+  }
+}
+
+// Pagamento
+function openPayment(plan, price) {
+  currentPlan = plan;
+  currentPrice = price;
+  document.getElementById('modalPlanName').innerHTML = 'Plano ' + plan;
+  document.getElementById('paymentFormArea').style.display = 'block';
+  document.getElementById('successPayment').classList.remove('show');
+  document.getElementById('paymentModal').classList.add('open');
+}
+function closePayment() { document.getElementById('paymentModal').classList.remove('open'); }
+function setPaymentMethod(method, btn) {
+  document.querySelectorAll('.payment-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (method === 'pix') {
+    document.getElementById('pixArea').style.display = 'block';
+    document.getElementById('cardFields').style.display = 'none';
+  } else {
+    document.getElementById('pixArea').style.display = 'none';
+    document.getElementById('cardFields').style.display = 'flex';
+  }
+}
+function formatCard(inp) {
+  let v = inp.value.replace(/\D/g, '').substring(0, 16);
+  inp.value = v.replace(/(.{4})/g, '$1 ').trim();
+}
+async function gerarPagamentoMercadoPago() {
+  const nome = document.getElementById('pay-nome').value.trim();
+  const tel = document.getElementById('pay-tel').value.trim();
+  if (!nome || !tel) { alert('Preencha nome e telefone'); return; }
+  const res = await fetch(API_BASE + '/api/create-preference', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ plano: currentPlan, preco: currentPrice, nome, telefone: tel })
+  });
+  const data = await res.json();
+  if (data.init_point) {
+    window.location.href = data.init_point;
+  } else {
+    alert('Erro ao gerar pagamento');
+  }
+}
+
+// Admin
+async function checkAdminPass() {
+  const pass = document.getElementById('adminPassInput').value;
+  const res = await fetch(API_BASE + '/api/admin/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password: pass })
+  });
+  const data = await res.json();
+  if (res.ok) {
+    adminToken = data.token;
+    localStorage.setItem('adminToken', adminToken);
+    closeAdminLogin();
+    loadAdminData();
+    document.getElementById('painel-admin').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  } else {
+    document.getElementById('adminError').style.display = 'block';
+  }
+}
+function openAdminLogin() { document.getElementById('adminLoginModal').classList.add('open'); }
+function closeAdminLogin() { document.getElementById('adminLoginModal').classList.remove('open'); }
+function logoutAdmin() {
+  adminToken = null;
+  localStorage.removeItem('adminToken');
+  document.getElementById('painel-admin').style.display = 'none';
+  document.body.style.overflow = '';
+}
+function showAdminTab(tab, btn) {
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+async function loadAdminData() {
+  if (!adminToken) return;
+  const headers = { 'Authorization': 'Bearer ' + adminToken };
+  const agRes = await fetch(API_BASE + '/api/agendamentos', { headers });
+  const asRes = await fetch(API_BASE + '/api/assinaturas', { headers });
+  const dbRes = await fetch(API_BASE + '/api/dashboard', { headers });
+  if (!agRes.ok || !asRes.ok || !dbRes.ok) { logoutAdmin(); return; }
+  const agendamentos = await agRes.json();
+  const assinaturas = await asRes.json();
+  const dashboard = await dbRes.json();
+  document.getElementById('dc-agend').innerText = dashboard.totalAgendamentos;
+  document.getElementById('dc-assin').innerText = dashboard.totalAssinaturas;
+  document.getElementById('dc-fat').innerText = 'R$ ' + dashboard.faturamento;
+  document.getElementById('dc-clientes').innerText = dashboard.clientesUnicos;
+  const tbA = document.getElementById('tbAgendamentos');
+  if (agendamentos.length === 0) tbA.innerHTML = '<td colspan="6" class="admin-empty">Nenhum agendamento</td>';
+  else tbA.innerHTML = agendamentos.map((a, i) => `<tr><td>${i+1}</td><td>${a.nome}</td><td>${a.telefone}</td><td>${a.servico}</td><td>${a.data}</td><td>${a.horario}</td></tr>`).join('');
+  const tbS = document.getElementById('tbAssinaturas');
+  if (assinaturas.length === 0) tbS.innerHTML = '<td colspan="7" class="admin-empty">Nenhuma assinatura</td>';
+  else tbS.innerHTML = assinaturas.map((a, i) => `<tr><td>${i+1}</td><td>${a.nome}</td><td>${a.telefone}</td><td><strong>${a.plano}</strong></td><td><code>${a.senha}</code></td><td>${a.status || 'pendente'}</td><td>${a.criado}</td></tr>`).join('');
+}
+// Auto login se token existir
+if (localStorage.getItem('adminToken')) {
+  adminToken = localStorage.getItem('adminToken');
+  loadAdminData();
+}
+// Data mínima para agendamento
+document.getElementById('ag-data').min = new Date().toISOString().split('T')[0];
+// Fechar modais ao clicar fora
+document.getElementById('paymentModal').addEventListener('click', e => { if (e.target === document.getElementById('paymentModal')) closePayment(); });
+document.getElementById('adminLoginModal').addEventListener('click', e => { if (e.target === document.getElementById('adminLoginModal')) closeAdminLogin(); });
+</script>
+</body>
+</html>
